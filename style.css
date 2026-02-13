@@ -1,0 +1,342 @@
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --bg-color: #fff0f3;
+    --text-color: #590d22;
+    --btn-success: #2ecc71;
+    --btn-danger: #e74c3c;
+    --gold: #ffd700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    /* Remove mobile highlight */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Prevent scrolling usually, but content might need it */
+    color: var(--text-color);
+    position: relative;
+}
+
+/* CONTAINER STYLES */
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(255, 77, 109, 0.25);
+    backdrop-filter: blur(12px);
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    z-index: 10;
+    transition: all 0.5s ease;
+    max-height: 95vh;
+    overflow-y: auto;
+    /* Important for mobile small screens */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* TYPOGRAPHY */
+.title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.proposal-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.proposal-subtitle {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    /* Stack on very small screens */
+    width: 100%;
+}
+
+.btn {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: 600;
+    z-index: 100;
+    white-space: nowrap;
+}
+
+.yes-btn {
+    background-color: var(--btn-success);
+    color: white;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.yes-btn:active {
+    transform: scale(0.95);
+}
+
+.no-btn {
+    background-color: var(--btn-danger);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+.secondary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* GIFT BOX */
+.gift-box {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+.lid {
+    position: absolute;
+    width: 130px;
+    height: 35px;
+    background: var(--primary-color);
+    top: -15px;
+    left: -5px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lid::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 35px;
+    background: var(--gold);
+    left: 52.5px;
+}
+
+.box {
+    width: 100%;
+    height: 100%;
+    background: var(--secondary-color);
+    border-radius: 0 0 8px 8px;
+    position: relative;
+}
+
+.box::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background: var(--gold);
+    left: 47.5px;
+}
+
+.gift-box.open .lid {
+    transform: translateY(-80px) rotate(-15deg) translateX(20px);
+}
+
+/* SLIDESHOW */
+.slide-container {
+    width: 100%;
+    background: #fff;
+    border-radius: 15px;
+    padding: 10px;
+    padding-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 15px;
+}
+
+.img-wrapper {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f9f9f9;
+}
+
+.slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Ensure whole image is seen */
+    transition: opacity 0.4s ease;
+}
+
+.slide-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--text-color);
+    margin-top: 15px;
+    min-height: 50px;
+}
+
+/* PROPOSAL SECTION */
+.ring-container {
+    margin: 20px auto;
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.ring-img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+/* UTILITIES */
+.hidden {
+    display: none !important;
+}
+
+.hidden-img {
+    opacity: 0;
+}
+
+/* ANIMATIONS */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}
+
+/* MOBILE RESPONSIVE TWEAKS */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+        width: 95%;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .proposal-title {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .img-wrapper {
+        height: 45vh;
+    }
+
+    .slide-text {
+        font-size: 1.4rem;
+    }
+}
+
+/* FLOATING HEARTS BACKGROUND */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--secondary-color);
+    transform: rotate(45deg);
+    opacity: 0.3;
+    animation: float 10s infinite linear;
+    top: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+    }
+}

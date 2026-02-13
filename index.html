@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Pacifico&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="heart-bg"></div>
+
+        <!-- INITIAL QUESTION -->
+        <div id="questionSection">
+            <h1 class="title">Can you be my Valentine? 💖</h1>
+            <div class="buttons">
+                <button id="yesBtn" class="btn yes-btn">Yes, absolutely! 😍</button>
+                <button id="noBtn" class="btn no-btn">No 😢</button>
+            </div>
+        </div>
+
+        <!-- HIDDEN GIFT BOX -->
+        <div id="giftSection" class="hidden">
+            <h2 class="gift-title">I have a surprise for you! 🎁</h2>
+            <div class="gift-box" id="giftBox">
+                <div class="lid"></div>
+                <div class="box"></div>
+            </div>
+            <p class="click-me">Click to open!</p>
+        </div>
+
+        <!-- SLIDESHOW SECTION -->
+        <div id="slideshowSection" class="hidden">
+            <div class="slide-container">
+                <!-- Using a wrapper to maintain aspect ratio/centering -->
+                <div class="img-wrapper">
+                    <img id="slideImage" src="" alt="Our Memory" class="slide-img hidden-img">
+                </div>
+                <div class="slide-overlay">
+                    <p id="slideText" class="slide-text"></p>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="nextBtn" class="btn secondary-btn">Next ❤️</button>
+            </div>
+        </div>
+
+        <!-- FINAL PROPOSAL SECTION -->
+        <div id="proposalSection" class="hidden">
+            <h1 class="proposal-title">Will you be my Valentine Forever? 💍</h1>
+
+            <div class="ring-container">
+                <img src="images/Ring.jpg"
+                    onerror="this.src='https://placehold.co/400x400/ffccd5/590d22?text=The+Ring+💍'" alt="The Ring"
+                    class="ring-img">
+            </div>
+
+            <p class="proposal-subtitle">Do you accept?</p>
+
+            <div class="buttons proposal-buttons">
+                <button id="finalYesBtn" class="btn yes-btn">YES, I DO! 💖</button>
+                <button id="finalNoBtn" class="btn no-btn">No</button>
+            </div>
+        </div>
+
+        <!-- FINAL SUCCESS MESSAGE -->
+        <div id="successMessage" class="hidden">
+            <h2>I knew you'd say YES! 😭❤️</h2>
+            <p>You are my forever. 💍</p>
+            <div class="love-note">
+                <p>Prepare for a lifetime of happiness!</p>
+                <p>I love you infinitely.</p>
+            </div>
+            <div class="gallery-preview">
+                <!-- Just a decorative element -->
+                <span>❤️</span><span>💖</span><span>💍</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
